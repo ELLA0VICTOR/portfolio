@@ -23,9 +23,17 @@ Rules: see CLAUDE.md. Update this file after every step.
       `vercel deploy --prebuilt --prod`) so only dist output is uploaded. Expected URL
       https://quadrotor.vercel.app (currently DEPLOYMENT_NOT_FOUND = not in use). WAITING for user's yes.
       After deploy: add `live` to the lab entry in src/content/projects.ts.
-- [ ] 5. Production polish (OG image, favicons, sitemap, robots, 404, meta).
-- [ ] 6. Pass check.
-- [ ] 7. Commit, build, preview, report. Do not push or deploy the portfolio without approval.
+- [x] 5. Production polish: OG image + favicon set (scripts/assets.mjs), sitemap.xml, robots.txt,
+      manifest, meta/OG tags in index.html, prerendered 404.html, vercel.json cache headers.
+- [x] 6. Pass check (on `npm run preview`, http://localhost:4173):
+      typecheck/lint/build clean; visual compare 19/20 identical (work-1440-light 0.07%, award colour);
+      no horizontal scroll or clipping at 360/390/768/1440/1920 (scripts/check.mjs); axe 0 violations
+      light/dark x 390/1440 and on 404; keyboard: all 46 focusables reachable, coral ring on each;
+      reduced motion: no animations/transitions/pointer effects; Lighthouse mobile: Perf 98-100,
+      A11y 100, BP 100, SEO 100, CLS 0, LCP 0.9-1.0 s (reports/lh-mobile-*.json); links: 35/36 = 200,
+      LinkedIn returns 999 to automated requests; copy audit: 233/233 lines identical.
+- [~] 7. Committed on blue-hour: a1de17d (rebuild), 2bb58d5 (polish). Not pushed. Remaining: Quadrotor
+      live link after its deploy, then final report. Do not push or deploy the portfolio without approval.
 
 ## Facts found
 
