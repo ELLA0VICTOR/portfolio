@@ -33,7 +33,8 @@ Rules: see CLAUDE.md. Update this file after every step.
 - [x] 7. Committed on blue-hour (not pushed). Scroll reveal added at the user's request (step 8).
 - [x] 8. Scroll reveal: useScrollReveal + reveal() on About, Work, Index and Contact blocks; re-ran all
       checks (visual 19/20 identical, axe 0, Lighthouse mobile 99-100/100/100/100, CLS 0).
-      WAITING for the user's approval to push and deploy the portfolio.
+      Pushed and deployed with the user's approval on 2026-12-20: blue-hour and main at 040fb32;
+      Vercel production deployment portfolio-oqd2sfzc0 Ready; live at https://victor-ella.vercel.app (verified).
 
 ## Facts found
 
