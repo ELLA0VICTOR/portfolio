@@ -1,5 +1,6 @@
 import { projects } from '../../content/projects';
 import { useRail } from '../../hooks/useRail';
+import { reveal } from '../../lib/reveal';
 import { ChevronLeft, ChevronRight } from '../ui/icons';
 import { ProjectCard } from './ProjectCard';
 
@@ -13,7 +14,7 @@ export function Work() {
   return (
     <section className="band bg-blue px-0 text-on" id="work" aria-labelledby="work-h">
       <div className="px-(--edge)">
-        <div className="mb-[clamp(28px,4vw,48px)] flex flex-wrap items-end justify-between gap-6">
+        <div {...reveal(0)} className="mb-[clamp(28px,4vw,48px)] flex flex-wrap items-end justify-between gap-6">
           <div>
             <h2
               id="work-h"
@@ -37,6 +38,7 @@ export function Work() {
       </div>
       <div
         ref={railRef}
+        {...reveal(1)}
         role="region"
         tabIndex={0}
         aria-label="Selected projects, scroll sideways"
@@ -47,7 +49,7 @@ export function Work() {
           <ProjectCard key={p.repo} project={p} index={i} total={total} />
         ))}
       </div>
-      <p className="mt-[6px] mb-0 px-(--edge) text-[15px] text-lilac" aria-live="polite">
+      <p {...reveal(2)} className="mt-[6px] mb-0 px-(--edge) text-[15px] text-lilac" aria-live="polite">
         {`Project ${current + 1} of ${total}`}
       </p>
     </section>

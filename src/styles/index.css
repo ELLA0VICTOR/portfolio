@@ -203,6 +203,18 @@
   .group:hover .cover-par {
     transform: translate(var(--px, 0), var(--py, 0));
   }
+  /* scroll reveal (useScrollReveal): a beat of delay, then fade and rise. Only blocks below the
+     fold at load get .reveal-pending, and never under reduced motion. */
+  [data-reveal] {
+    transition:
+      opacity 0.7s var(--ease-spring),
+      translate 0.7s var(--ease-spring);
+    transition-delay: calc(120ms + var(--reveal-step, 0) * 90ms);
+  }
+  .reveal-pending {
+    opacity: 0;
+    translate: 0 28px;
+  }
   .rail {
     scrollbar-width: thin;
     scrollbar-color: rgba(255, 255, 255, 0.4) transparent;

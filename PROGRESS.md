@@ -16,13 +16,11 @@ Rules: see CLAUDE.md. Update this file after every step.
       Result: 19 of 20 section shots are pixel-identical (0.00%); work-1440-light differs 0.07% only
       on the award line (deliberate contrast fix, see Decisions). Interactions compared with
       `node scripts/interact.mjs` (parallax, word weight, card hover, counter via buttons/keys/scroll).
-- [ ] 4. Quadrotor Virtual Lab: C:\Users\kolev\Desktop\virtual-lab already existed (user's working copy,
-      on main = origin/main 09a33c1, untracked thesis files present: never upload them).
-      `npm run build` passes with no changes, so no fix branch was needed.
-      Deploy plan: new Vercel project `quadrotor`, prebuilt deploy (`vercel build --prod` then
-      `vercel deploy --prebuilt --prod`) so only dist output is uploaded. Expected URL
-      https://quadrotor.vercel.app (currently DEPLOYMENT_NOT_FOUND = not in use). WAITING for user's yes.
-      After deploy: add `live` to the lab entry in src/content/projects.ts.
+- [x] 4. Quadrotor Virtual Lab: C:\Users\kolev\Desktop\virtual-lab (user's working copy, main = origin/main
+      09a33c1, untracked thesis files present) builds cleanly; no changes, no branch. Deployed with the
+      user's approval on 2026-12-20 as new Vercel project `quadrotor` from a scratch copy of dist/ only:
+      https://quadrotor.vercel.app (verified: 200, 3D scene renders, no console errors; .env.local not
+      served). Card links to it (commit 8a27c5e).
 - [x] 5. Production polish: OG image + favicon set (scripts/assets.mjs), sitemap.xml, robots.txt,
       manifest, meta/OG tags in index.html, prerendered 404.html, vercel.json cache headers.
 - [x] 6. Pass check (on `npm run preview`, http://localhost:4173):
@@ -32,8 +30,10 @@ Rules: see CLAUDE.md. Update this file after every step.
       reduced motion: no animations/transitions/pointer effects; Lighthouse mobile: Perf 98-100,
       A11y 100, BP 100, SEO 100, CLS 0, LCP 0.9-1.0 s (reports/lh-mobile-*.json); links: 35/36 = 200,
       LinkedIn returns 999 to automated requests; copy audit: 233/233 lines identical.
-- [~] 7. Committed on blue-hour: a1de17d (rebuild), 2bb58d5 (polish). Not pushed. Remaining: Quadrotor
-      live link after its deploy, then final report. Do not push or deploy the portfolio without approval.
+- [x] 7. Committed on blue-hour (not pushed). Scroll reveal added at the user's request (step 8).
+- [x] 8. Scroll reveal: useScrollReveal + reveal() on About, Work, Index and Contact blocks; re-ran all
+      checks (visual 19/20 identical, axe 0, Lighthouse mobile 99-100/100/100/100, CLS 0).
+      WAITING for the user's approval to push and deploy the portfolio.
 
 ## Facts found
 

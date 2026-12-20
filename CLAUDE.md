@@ -31,8 +31,12 @@ production additions listed under "Allowed additions".
 - The ten covers are in `src/covers/`, one component each, copied from the reference markup.
 - Data: `src/content/projects.ts` (gallery) and `src/content/builds.ts` (index), typed.
 - Motion: pointer parallax, word weight effect, car lights, blinking windows, spinning
-  propellers, swaying leaves, pulsing ball. Everything readable at load (nothing hidden until
-  scroll). All motion off under `prefers-reduced-motion`.
+  propellers, swaying leaves, pulsing ball. All motion off under `prefers-reduced-motion`.
+- Scroll reveal (requested by the user on 2026-12-20, overriding the original "nothing hidden until
+  scroll" rule): blocks marked with `reveal()` (src/lib/reveal.ts) fade and rise in after a short
+  delay (useScrollReveal). It must stay progressive: the prerendered HTML shows everything, blocks
+  on screen at load are never hidden, and reduced motion skips it. Check with
+  `node scripts/reveal-check.mjs`.
 - Fonts are self-hosted from `public/fonts/`: the exact latin woff2 files Google Fonts serves for
   the reference's font request (Fraunces opsz/wght 300-800/SOFT; Schibsted Grotesk variable 400-600).
   Family names stay "Fraunces" and "Schibsted Grotesk" so the reference CSS is unchanged.
@@ -49,6 +53,8 @@ production additions listed under "Allowed additions".
 - `node scripts/shots.mjs <url|file> <outDir>`: section screenshots (1440/390, light/dark)
 - `node scripts/compare.mjs`: side-by-side reference vs app images in `screenshots/compare/`
 - `node scripts/assets.mjs`: regenerate OG image and favicons into `public/`
+- `node scripts/check.mjs`, `node scripts/copy-audit.mjs`, `node scripts/interact.mjs`,
+  `node scripts/reveal-check.mjs`: pass checks (run against `npm run preview`)
 
 ## Git
 
