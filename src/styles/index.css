@@ -16,9 +16,10 @@
   --coral: #ff6a48;
   --on: #f7f5ef;
   --card: light-dark(#ffffff, #15194a);
-  --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+  /* the '... Fallback' faces (below) are metric-matched stand-ins shown only until the web fonts load */
+  --serif: 'Fraunces', 'Fraunces Fallback', Georgia, 'Times New Roman', serif;
   --edge: max(16px, 5vw, calc((100% - 1240px) / 2));
-  --sans: 'Schibsted Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --sans: 'Schibsted Grotesk', 'Schibsted Grotesk Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   /* values the reference writes inline, named here so components can use them as utilities */
   --row-hover: light-dark(#eceef7, #151a4d);
@@ -152,6 +153,41 @@
   font-weight: 400 600;
   font-display: swap;
   src: url('/fonts/schibsted-grotesk.woff2') format('woff2');
+}
+
+/* Metric-matched fallbacks: local fonts scaled to the web fonts' widths per weight, so the swap
+   doesn't rewrap the hero (at 412px the buttons and the name otherwise change rows: CLS 0.06).
+   Ratios measured in Chrome against the real files (scripts/cls-fonts.mjs checks the result). */
+@font-face {
+  font-family: 'Schibsted Grotesk Fallback';
+  font-weight: 100 450;
+  src: local('Arial'), local('Helvetica'), local('Liberation Sans');
+  size-adjust: 104.3%;
+}
+@font-face {
+  font-family: 'Schibsted Grotesk Fallback';
+  font-weight: 451 550;
+  src: local('Arial'), local('Helvetica'), local('Liberation Sans');
+  size-adjust: 105.4%;
+}
+@font-face {
+  font-family: 'Schibsted Grotesk Fallback';
+  font-weight: 551 900;
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Helvetica Bold'), local('Liberation Sans Bold');
+  size-adjust: 99.7%;
+}
+@font-face {
+  font-family: 'Fraunces Fallback';
+  font-weight: 100 550;
+  src: local('Times New Roman'), local('TimesNewRomanPSMT'), local('Times'), local('Liberation Serif');
+  size-adjust: 102%;
+}
+@font-face {
+  font-family: 'Fraunces Fallback';
+  font-weight: 551 900;
+  src:
+    local('Times New Roman Bold'), local('TimesNewRomanPS-BoldMT'), local('Times Bold'), local('Liberation Serif Bold');
+  size-adjust: 103.9%;
 }
 
 /* ---- base: the reference's global rules ---- */
