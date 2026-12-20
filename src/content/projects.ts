@@ -65,6 +65,8 @@ export const projects: readonly Project[] = [
     // src: owner's CV (the brief names this as the one competition result to claim); not in the README
     win: 'One of ten winners, Pharos Agentic-Skills Hackathon',
     stack: 'TypeScript, viem, MCP, Solidity',
+    // live link provided by the owner on 2026-12-20
+    live: 'https://foresight-pz.vercel.app',
     repo: 'foresight',
   },
   {
@@ -161,6 +163,8 @@ export const projects: readonly Project[] = [
     more: 'Local privacy analysis for apps built on Zcash: it traces wallet data into logs, analytics and network calls, then tests the running app in an isolated browser.',
     figures: [],
     stack: 'TypeScript, React, Playwright',
+    // live link provided by the owner on 2026-12-20
+    live: 'https://ztrace-x.vercel.app',
     repo: 'ztrace',
   },
 ];
