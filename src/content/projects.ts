@@ -96,7 +96,8 @@ export const projects: readonly Project[] = [
       ['500 Hz', 'RK4 integration'],
     ],
     stack: 'React, TypeScript, Three.js, uPlot, Zustand',
-    // live: added after the Vercel deploy is approved (see PROGRESS.md)
+    // Vercel project "quadrotor", deployed 2026-12-20 from virtual-lab@09a33c1 (static build output)
+    live: 'https://quadrotor.vercel.app',
     repo: 'virtual-lab',
   },
   {
