@@ -55,3 +55,12 @@ Rules: see CLAUDE.md. Update this file after every step.
 - a11y-only markup (no visual change): role="region" on the rail, role="group" on the Stack block,
   aria-hidden on decorative SVGs, aria-live on the counter.
 - 404 copy ("404", "Page not found", "Back to the portfolio") is new by necessity.
+
+## After launch (2026-12-20)
+
+- Live Lighthouse first showed CLS 0.06 at 412px (font swap rewrapped the hero buttons). Fixed with
+  per-weight metric-matched fallback faces (7e60068). Live Lighthouse mobile after the fix:
+  Performance 97-98, Accessibility 100, Best Practices 100, SEO 100, CLS 0.003, LCP 1.3-1.4 s.
+- Production deployment portfolio-jzkv7ls0t is live at https://victor-ella.vercel.app; main = blue-hour.
+- Suggested follow-up for the owner: set the GitHub repo's homepage field to https://victor-ella.vercel.app
+  (it still points at portfolio-two-sigma-92.vercel.app, which returns 404).
