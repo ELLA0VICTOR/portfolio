@@ -1,0 +1,219 @@
+@import 'tailwindcss';
+
+/* ------------------------------------------------------------------------------------------
+   Design tokens: copied unchanged from reference/reference.html (:root). light-dark() keeps
+   the reference's light/dark behaviour; data-theme can still force either scheme.
+   ------------------------------------------------------------------------------------------ */
+:root {
+  color-scheme: light dark;
+  --blue: light-dark(#1d2bd6, #141c8f);
+  --hi: light-dark(#1d2bd6, #9aa6ff);
+  --deep: light-dark(#0f167a, #070b40);
+  --paper: light-dark(#f6f7fb, #0d1033);
+  --ink: light-dark(#11131f, #ecebf5);
+  --soft: light-dark(#4a4d60, #a9abc8);
+  --line: light-dark(#dcdfea, #262a5e);
+  --coral: #ff6a48;
+  --on: #f7f5ef;
+  --card: light-dark(#ffffff, #15194a);
+  --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --edge: max(16px, 5vw, calc((100% - 1240px) / 2));
+  --sans: 'Schibsted Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* values the reference writes inline, named here so components can use them as utilities */
+  --row-hover: light-dark(#eceef7, #151a4d);
+  --window: light-dark(#ffd9a8, #ffcf7a);
+  /* Contrast fix (not in the reference): coral text on a white card is 2.8:1, below WCAG AA.
+     In light mode the award line uses a darker coral (4.7:1); dark mode keeps the reference coral. */
+  --coral-text: light-dark(#d1401f, #ff6a48);
+  --sky: linear-gradient(light-dark(#0b1168, #050833), light-dark(#2f49e4, #1b2aa8) 88%);
+  --stars:
+    radial-gradient(2px 2px at 12% 22%, #fff 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 31% 12%, #fff 50%, transparent 51%),
+    radial-gradient(2.2px 2.2px at 47% 30%, #fff 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 63% 9%, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 78% 24%, #fff 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 91% 14%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 86% 40%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 22% 44%, #fff 50%, transparent 51%);
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+/* dark: follows the OS unless data-theme forces a scheme, exactly like the reference */
+@custom-variant dark {
+  &:where([data-theme='dark'], [data-theme='dark'] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme='light']) *) {
+      @slot;
+    }
+  }
+}
+
+@theme inline {
+  --color-*: initial;
+  --color-blue: var(--blue);
+  --color-hi: var(--hi);
+  --color-deep: var(--deep);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-coral: var(--coral);
+  --color-coral-text: var(--coral-text);
+  --color-on: var(--on);
+  --color-card: var(--card);
+  --color-row-hover: var(--row-hover);
+  --color-window: var(--window);
+  --color-white: #fff;
+  --color-navy: #0f167a; /* solid button text */
+  --color-mist: #e3e6ff; /* hero paragraph */
+  --color-peach: #ffd2bf; /* hero role */
+  --color-haze: #c9cdf8; /* contact footer */
+  --color-lilac: #d6daff; /* work header and counter */
+
+  --font-serif: var(--serif);
+  --font-sans: var(--sans);
+
+  /* the reference's three breakpoints (max-width 520 / 860 / 1000), written mobile-first */
+  --breakpoint-*: initial;
+  --breakpoint-sm: 521px;
+  --breakpoint-md: 861px;
+  --breakpoint-lg: 1001px;
+
+  --ease-spring: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* scene and cover motion (reference "scene motion" block) */
+  --animate-drive: drive 14s linear infinite;
+  --animate-drive-back: drive 19s linear infinite reverse;
+  --animate-blink: blink 6s ease-in-out infinite;
+  --animate-prop: spin 0.9s linear infinite;
+  --animate-prop-back: spin 0.9s linear infinite reverse;
+  --animate-turn: spin 14s linear infinite;
+  --animate-ping-ball: grow 1.6s ease-in-out infinite;
+  --animate-sway: sway 5s ease-in-out infinite alternate;
+
+  @keyframes drive {
+    from {
+      transform: translateX(-200px);
+    }
+    to {
+      transform: translateX(1800px);
+    }
+  }
+  @keyframes blink {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.35;
+    }
+  }
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes grow {
+    50% {
+      transform: scale(1.18);
+    }
+  }
+  @keyframes sway {
+    from {
+      transform: rotate(-4deg);
+    }
+    to {
+      transform: rotate(5deg);
+    }
+  }
+}
+
+/* ---- self-hosted fonts (OFL, see public/fonts) ----
+   The exact latin files Google Fonts serves for the reference's request, so glyphs match it:
+   Fraunces with opsz 9-144, wght 300-800 and SOFT 0-100; Schibsted Grotesk variable 400-600. */
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-weight: 300 800;
+  font-display: swap;
+  src: url('/fonts/fraunces.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Schibsted Grotesk';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('/fonts/schibsted-grotesk.woff2') format('woff2');
+}
+
+/* ---- base: the reference's global rules ---- */
+@layer base {
+  * {
+    min-width: 0;
+  }
+  html {
+    scroll-padding-top: 72px;
+  }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 17px/1.55 var(--sans);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+  img,
+  svg {
+    max-width: 100%;
+    display: block;
+  }
+  :focus-visible {
+    outline: 3px solid var(--coral);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  /* the nav's trailing items drop out on narrow phones (reference: max-width 520) */
+  @media (max-width: 520px) {
+    .nav-list li:nth-child(n + 3) {
+      display: none;
+    }
+  }
+}
+
+/* ---- the few patterns utilities can't express cleanly ---- */
+@layer components {
+  /* section band: vertical rhythm plus safe-area-aware side padding */
+  .band {
+    padding-block: clamp(56px, 8vw, 120px);
+    padding-left: max(5vw, 16px, env(safe-area-inset-left, 0px));
+    padding-right: max(5vw, 16px, env(safe-area-inset-right, 0px));
+  }
+  /* cover artwork drifts toward its own offset while the card is hovered */
+  .cover-par {
+    transition: transform 0.6s var(--ease-spring);
+  }
+  .group:hover .cover-par {
+    transform: translate(var(--px, 0), var(--py, 0));
+  }
+  .rail {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.4) transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,19 +1,19 @@
-import Header from './components/Header'
-import Hero from './components/Hero'
-import Skills from './components/Skills'
-import Footer from './components/Footer'
+import { About } from './components/About';
+import { BuildsIndex } from './components/BuildsIndex';
+import { Contact } from './components/Contact';
+import { Hero } from './components/hero/Hero';
+import { Work } from './components/work/Work';
 
-function App() {
+export function App() {
   return (
-    <div className="min-h-screen bg-white dark:bg-gray-900 transition-colors duration-300">
-      <Header />
+    <>
+      <Hero />
       <main>
-        <Hero />
-        <Skills />
+        <About />
+        <Work />
+        <BuildsIndex />
       </main>
-      <Footer />
-    </div>
-  )
+      <Contact />
+    </>
+  );
 }
-
-export default App

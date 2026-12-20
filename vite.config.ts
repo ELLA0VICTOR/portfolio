@@ -1,10 +1,12 @@
-import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
+import tailwindcss from '@tailwindcss/vite';
+import react from '@vitejs/plugin-react';
+import { defineConfig } from 'vite';
 
-// https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), tailwindcss()],
   build: {
-    outDir: 'dist',
+    target: 'es2022',
+    // one stylesheet, inlined into the prerendered HTML by scripts/prerender.mjs
+    cssCodeSplit: false,
   },
-})
+});
