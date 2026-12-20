@@ -49,6 +49,8 @@ export const projects: readonly Project[] = [
       ['Android', 'signed APK release'],
     ],
     stack: 'Expo, React Native, Mobile Wallet Adapter, Jupiter, CoinGecko',
+    // live link provided by the owner on 2026-12-20
+    live: 'https://quits-on-solana.vercel.app',
     repo: 'quits',
   },
   {
